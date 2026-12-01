@@ -383,6 +383,22 @@ export const PROJECTS: Project[] = [
     metrics: "Imóveis de ultra luxo · Portfólios globais · Vitrines arquitetônicas exclusivas",
     type: "website",
   },
+  {
+    id: "prompt-maison-horlogerie",
+    title: "Maison Horlogerie — Relógios de Luxo",
+    description: "Uma maison de alta relojoaria com coleções cromáticas, relógio central em motion, vídeo imersivo e narrativa de herança.",
+    category: "Sites 3D Animados",
+    businessCategory: "E-commerce",
+    demoSlug: "maison-horlogerie",
+    subcategory: "Sites 3D Cinematográficos",
+    technologies: ["React", "Motion 3D", "Hero em Vídeo", "Coleções Interativas", "Tailwind CSS"],
+    imageUrl: "/images/showcases/vauban-geneve.webp",
+    liveUrl: "/demo/prompt/maison-horlogerie",
+    client: "Projeto experimental Criare",
+    year: "2026",
+    metrics: "Demo interna · Coleções interativas · Experiência de alta relojoaria",
+    type: "website",
+  },
 ];
 
 export const PORTFOLIO_CATEGORIES: (BusinessCategory | "Todos")[] = [

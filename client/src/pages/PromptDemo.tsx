@@ -17,21 +17,74 @@ function PromptNav({ demo }: { demo: PromptDemoSite }) {
 }
 
 function WatchVisual({ demo }: { demo: PromptDemoSite }) {
-  const collections = ["ROYAL OCEAN", "SAHARA HERITAGE", "ROSE ELEGANCE", "NOIR CRIMSON"];
-  const colors = ["#3b82f6", "#d4a017", "#ec4899", "#9f1239"];
+  const collections = [
+    ["ROYAL OCEAN", "Precision beyond the horizon", "#3b82f6", "https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/watch_blue.png"],
+    ["SAHARA HERITAGE", "Timeless as the desert winds", "#d4a017", "https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/watch_desert.png"],
+    ["ROSE ELEGANCE", "Luxury worn like jewelry", "#ec4899", "https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/watch_rose.png"],
+    ["NOIR CRIMSON", "Built for passion and power", "#9f1239", "https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/watch_sensual.png"],
+  ];
   const [active, setActive] = useState(0);
-  return <div className="relative min-h-[620px] overflow-hidden bg-[#020617] px-5 pb-16 pt-32 text-white sm:px-10 lg:min-h-screen lg:px-20">
-    <div className="absolute inset-0 opacity-30" style={{ background: `radial-gradient(circle at 65% 42%, ${colors[active]}66, transparent 28%), linear-gradient(135deg,#020617,#000)` }} />
-    <div className="absolute right-[-8%] top-[16%] h-[660px] w-[660px] rounded-full border border-white/10 [animation:prompt-orbit_26s_linear_infinite]" /><div className="absolute right-[3%] top-[26%] h-[460px] w-[460px] rounded-full border border-white/10 [animation:prompt-orbit_19s_linear_infinite_reverse]" />
-    <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[.8fr_1.2fr]">
-      <div className="max-w-xl"><p className="mb-6 text-[10px] font-bold uppercase tracking-[0.4em] text-white/55">{demo.eyebrow}</p><h1 className="font-serif text-6xl font-black leading-[.88] tracking-[-0.07em] sm:text-8xl">Time<br /><span style={{ color: demo.accent }}>is an art.</span></h1><p className="mt-7 max-w-sm text-sm leading-6 text-white/55">{demo.description}</p><a href="#work" className="mt-8 inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-xs font-bold hover:bg-white hover:text-black">Descobrir coleções <ArrowDown className="h-4 w-4" /></a></div>
-      <div className="relative mx-auto aspect-square w-full max-w-[520px]">
-        <div className="absolute inset-[12%] rounded-full border-[18px] border-white/10 bg-gradient-to-br from-neutral-200 via-neutral-500 to-neutral-900 shadow-[0_0_80px_rgba(255,255,255,.18)] [animation:prompt-float_7s_ease-in-out_infinite]" /><div className="absolute inset-[20%] rounded-full border-[3px] border-black/40 bg-gradient-to-br from-[#eee] via-[#999] to-[#111]"><div className="absolute left-1/2 top-1/2 h-[36%] w-1 -translate-x-1/2 -translate-y-full origin-bottom rounded-full bg-black" style={{ transform: `translateX(-50%) rotate(${active * 26 + 28}deg)`, transformOrigin: "50% 100%" }} /><div className="absolute left-1/2 top-1/2 h-[28%] w-1 -translate-x-1/2 -translate-y-full origin-bottom rounded-full bg-[#9b6b1b]" style={{ transform: `translateX(-50%) rotate(${active * 41 + 150}deg)`, transformOrigin: "50% 100%" }} /><span className="absolute left-1/2 top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#d4a95f]" /></div><div className="absolute inset-[31%] rounded-full border border-black/20" />
-        <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2 rounded-full border border-white/15 bg-black/50 p-2 backdrop-blur-md">{collections.map((name, index) => <button key={name} type="button" onClick={() => setActive(index)} aria-label={name} className="h-3 w-3 rounded-full border border-white/50 transition-transform hover:scale-150" style={{ background: colors[index], opacity: active === index ? 1 : .35 }} />)}</div>
-      </div>
+  const [galleryOpen, setGalleryOpen] = useState<number | null>(null);
+  const current = collections[active];
+
+  return (
+    <div className="min-h-screen overflow-hidden bg-[#020202] text-white">
+      <section id="home" className="relative flex min-h-[720px] items-center overflow-hidden px-5 py-32 sm:px-10 lg:min-h-screen lg:px-20">
+        <video className="absolute inset-0 h-full w-full object-cover opacity-60" autoPlay loop muted playsInline poster="/images/showcases/vauban-geneve.webp">
+          <source src={demo.media} type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-black/70" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/35" />
+        <div className="absolute inset-0 [background:radial-gradient(circle_at_70%_40%,#d4a95f28,transparent_28%)]" />
+        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-[.85fr_1.15fr]">
+          <div className="max-w-xl">
+            <p className="mb-6 text-[10px] font-bold uppercase tracking-[0.4em] text-white/60">{demo.eyebrow}</p>
+            <h1 className="font-serif text-6xl font-black leading-[.86] tracking-[-0.07em] sm:text-8xl lg:text-9xl">Time<br /><span style={{ color: demo.accent }}>is an art.</span></h1>
+            <p className="mt-7 max-w-sm text-sm leading-6 text-white/60">{demo.description}</p>
+            <a href="#collections" className="mt-8 inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-xs font-bold transition hover:bg-white hover:text-black">Descobrir coleções <ArrowDown className="h-4 w-4" /></a>
+          </div>
+          <div className="relative mx-auto aspect-square w-full max-w-[560px]">
+            <div className="absolute inset-[8%] rounded-full border border-white/15 [animation:prompt-orbit_30s_linear_infinite]" />
+            <div className="absolute inset-[14%] rounded-full border-[18px] border-white/10 bg-gradient-to-br from-neutral-200 via-neutral-500 to-neutral-900 shadow-[0_0_100px_rgba(212,169,95,.28)] [animation:prompt-float_7s_ease-in-out_infinite]" />
+            <img src={current[3]} alt={current[0]} className="absolute inset-[18%] h-[64%] w-[64%] object-contain transition-all duration-700" />
+            <div className="absolute inset-[28%] rounded-full border border-black/30 bg-black/5 backdrop-blur-[1px]">
+              <div className="absolute left-1/2 top-1/2 h-[36%] w-1 -translate-x-1/2 -translate-y-full rounded-full bg-black" style={{ transform: `translateX(-50%) rotate(${active * 26 + 28}deg)`, transformOrigin: "50% 100%" }} />
+              <div className="absolute left-1/2 top-1/2 h-[28%] w-1 -translate-x-1/2 -translate-y-full rounded-full bg-[#d4a95f]" style={{ transform: `translateX(-50%) rotate(${active * 41 + 150}deg)`, transformOrigin: "50% 100%" }} />
+              <span className="absolute left-1/2 top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#d4a95f]" />
+            </div>
+            <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-2 rounded-full border border-white/15 bg-black/60 p-2 backdrop-blur-md">
+              {collections.map(([name, , color], index) => <button key={name} type="button" onClick={() => setActive(index)} aria-label={name} className="h-3 w-3 rounded-full border border-white/50 transition-transform hover:scale-150" style={{ background: color, opacity: active === index ? 1 : .35 }} />)}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="collections" className="relative bg-[#050505] px-5 py-24 sm:px-10 lg:px-20">
+        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.75fr_1.25fr] lg:items-center">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[.35em] text-[#d4a95f]">01 — Collections</p>
+            <h2 className="mt-5 max-w-xl font-serif text-5xl font-black leading-[.9] sm:text-7xl">Precision that<br /><em className="font-normal" style={{ color: current[2] }}>becomes legacy.</em></h2>
+            <p className="mt-6 max-w-md text-sm leading-7 text-white/55">Quatro interpretações da mesma obsessão: proporção, matéria e movimento em equilíbrio absoluto.</p>
+            <div className="mt-8 grid grid-cols-2 gap-3 text-[10px] uppercase tracking-[.18em] text-white/45"><div className="border-t border-white/15 pt-3">Automatic movement</div><div className="border-t border-white/15 pt-3">72h power reserve</div><div className="border-t border-white/15 pt-3">Titanium case</div><div className="border-t border-white/15 pt-3">100m water resistance</div></div>
+          </div>
+          <div className="rounded-[2rem] border border-white/10 bg-white/[.03] p-6 sm:p-10">
+            <div className="flex items-start justify-between"><span className="text-[10px] font-bold tracking-[.3em] text-white/35">{String(active + 1).padStart(2, "0")} / 04</span><span className="text-[10px] font-bold uppercase tracking-[.25em]" style={{ color: current[2] }}>{current[0]}</span></div>
+            <h3 className="mt-16 font-serif text-4xl font-black sm:text-6xl">{current[1]}</h3>
+            <div className="mt-10 flex flex-wrap gap-2">{collections.map(([name, , color], index) => <button key={name} type="button" onClick={() => setActive(index)} className={`rounded-full border px-4 py-2 text-[10px] font-bold tracking-[.18em] transition ${active === index ? "border-white bg-white text-black" : "border-white/15 text-white/55 hover:border-white/50"}`} style={active === index ? undefined : { color }}>{name}</button>)}</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="story" className="grid min-h-[560px] items-center gap-12 bg-[#030303] px-5 py-24 sm:px-10 lg:grid-cols-2 lg:px-20">
+        <div className="relative mx-auto h-[420px] w-full max-w-xl overflow-hidden rounded-[2rem] border border-white/10 bg-[radial-gradient(circle_at_50%_45%,#d4a95f55,transparent_35%),linear-gradient(135deg,#292017,#050505)]"><div className="absolute inset-8 rounded-full border border-dashed border-[#d4a95f66] [animation:spin_80s_linear_infinite]" /><div className="absolute inset-20 rounded-full border border-white/15" /><span className="absolute inset-0 grid place-items-center font-serif text-8xl text-white/10">1884</span></div>
+        <div className="max-w-xl"><p className="text-[10px] font-bold uppercase tracking-[.35em] text-[#d4a95f]">Since 1884</p><h2 className="mt-5 font-serif text-5xl font-black leading-[.9] sm:text-7xl">A legacy of perfection.</h2><p className="mt-7 text-sm leading-7 text-white/55">Nascida entre oficinas suíças e o silêncio das montanhas, a Maison Horlogerie transforma cada segundo em uma peça de permanência. O gesto artesanal encontra a precisão contemporânea.</p><a href={whatsappLink("Olá! Quero conhecer um projeto de site como a Maison Horlogerie. Pode me ajudar?")} target="_blank" rel="noreferrer" className="mt-8 inline-flex rounded-full bg-[#d4a95f] px-5 py-3 text-xs font-black text-black">Falar com a Criare</a></div>
+      </section>
+
+      <section className="bg-[#f1eee8] px-5 py-20 text-[#121212] sm:px-10 lg:px-20"><div className="mx-auto max-w-7xl"><div className="flex items-end justify-between"><div><p className="text-[10px] font-bold uppercase tracking-[.35em] text-[#9b6b1b]">The journal</p><h2 className="mt-3 font-serif text-5xl font-black">The details matter.</h2></div><button type="button" onClick={() => setGalleryOpen(0)} className="hidden rounded-full border border-black/20 px-4 py-2 text-xs font-bold sm:block">Abrir galeria</button></div><div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{collections.map(([name, , color, image], index) => <button type="button" key={name} onClick={() => setGalleryOpen(index)} className="group text-left"><div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-neutral-200"><img src={image} alt={name} className="h-full w-full object-contain p-5 transition-transform duration-700 group-hover:scale-110" /><div className="absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/10" /></div><p className="mt-4 text-[10px] font-bold tracking-[.22em]" style={{ color }}>{name}</p></button>)}</div></div></section>
+
+      {galleryOpen !== null && <div className="fixed inset-0 z-50 grid place-items-center bg-black/80 p-5 backdrop-blur-md"><div className="relative w-full max-w-2xl rounded-3xl border border-white/15 bg-[#0b0b0b] p-6 text-white sm:p-10"><button type="button" onClick={() => setGalleryOpen(null)} aria-label="Fechar galeria" className="absolute right-5 top-5"><X /></button><img src={collections[galleryOpen][3]} alt={collections[galleryOpen][0]} className="mx-auto h-72 w-full object-contain sm:h-96" /><p className="text-center text-[10px] font-bold uppercase tracking-[.3em]" style={{ color: collections[galleryOpen][2] }}>{collections[galleryOpen][0]}</p><p className="mt-3 text-center font-serif text-3xl">{collections[galleryOpen][1]}</p><div className="mt-6 flex justify-center gap-3"><button type="button" onClick={() => setGalleryOpen((galleryOpen + 3) % 4)} className="rounded-full border border-white/20 p-3" aria-label="Anterior"><ChevronLeft /></button><button type="button" onClick={() => setGalleryOpen((galleryOpen + 1) % 4)} className="rounded-full border border-white/20 p-3" aria-label="Próximo"><ChevronRight /></button></div></div></div>}
     </div>
-    <div id="work" className="relative mx-auto mt-10 grid max-w-7xl gap-3 border-t border-white/10 pt-6 text-[10px] font-bold uppercase tracking-[0.2em] text-white/45 sm:grid-cols-4">{collections.map((name, index) => <button key={name} type="button" onClick={() => setActive(index)} className="text-left hover:text-white"><span style={{ color: active === index ? colors[index] : undefined }}>0{index + 1}</span><span className="ml-3">{name}</span></button>)}</div>
-  </div>;
+  );
 }
 
 function RestaurantVisual({ demo }: { demo: PromptDemoSite }) {

@@ -67,7 +67,7 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
           <div className="grid grid-cols-3 gap-2 lg:min-w-[340px]">
             {[
               ["100%", "Ao Vivo & Testado", "Pronto para produção"],
-              ["12+", "Projetos em Destaque", "Entregas globais"],
+              ["8", "Projetos em Destaque", "Entregas globais"],
               ["95+", "Velocidade & Qualidade", "Core Web Vitals"],
             ].map(([value, label, sub]) => (
               <div key={label} className="rounded-xl border border-neutral-200 bg-white/80 p-2.5 text-center shadow-2xs backdrop-blur-sm">
