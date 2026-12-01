@@ -10,6 +10,7 @@ import WhatsAppFab from "@/components/WhatsAppFab";
 import Home from "@/pages/Home";
 import InternalDemo from "@/pages/InternalDemo";
 import NotFound from "@/pages/NotFound";
+import PromptDemo from "@/pages/PromptDemo";
 import ServiceDetail from "@/pages/ServiceDetail";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { SERVICES, type Project, type Service } from "@/data/site";
@@ -118,6 +119,10 @@ function DemoRoute({ params }: { params: { slug: string } }) {
   return <InternalDemo slug={params.slug} />;
 }
 
+function PromptDemoRoute({ params }: { params: { slug: string } }) {
+  return <PromptDemo slug={params.slug} />;
+}
+
 function NotFoundPage() {
   return (
     <Layout isServicePage>
@@ -134,6 +139,7 @@ function App() {
           <Toaster />
           <Switch>
             <Route path="/" component={HomePage} />
+            <Route path="/demo/prompt/:slug" component={PromptDemoRoute} />
             <Route path="/demo/:slug" component={DemoRoute} />
             <Route path="/servico/:id" component={ServiceRoute} />
             <Route path="/404" component={NotFoundPage} />

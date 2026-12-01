@@ -2,16 +2,18 @@
 
 ## Objetivo
 
-Ampliar a seção **Feito com Precisão. Entregue no Mundo Todo.** com sites criados internamente a partir das referências gratuitas já pesquisadas, sem exibir prompts nem enviar visitantes para GetLayers, Vibran, Origem Digital, Profitize ou qualquer outro catálogo. Cada projeto terá uma rota interna `/demo/:slug` e o botão **Demo ao Vivo** abrirá essa rota no próprio projeto Manus.
+Ampliar a seção **Feito com Precisão. Entregue no Mundo Todo.** com sites criados internamente a partir das referências gratuitas já pesquisadas e dos sete prompts fornecidos pelo usuário, sem exibir prompts nem enviar visitantes para GetLayers, Vibran, Origem Digital, Profitize ou qualquer outro catálogo. Cada projeto terá uma rota interna e o botão **Demo ao Vivo** abrirá essa rota no próprio projeto Manus. O projeto “Animação 3D da Coleira ORSISH” foi removido conforme solicitado.
 
 ## Implementação
 
 - Adicionar `businessCategory` aos projetos para separar a categoria de negócio da disciplina técnica.
-- Trocar os filtros da seção de portfólio para categorias de negócio: Todos, Restaurante, Imobiliária, Designers, Cabeleireiros, Pizzarias, Hamburguerias, Academia, E-commerce, Portfólio, Automotivo e Fotografia.
+- Trocar os filtros da seção de portfólio para categorias de negócio: Todos, Restaurante, Imobiliária, Designers, Cabeleireiros, Pizzarias, Hamburguerias, Academia, E-commerce, Portfólio, Automotivo, Fotografia e Turismo.
 - Criar uma página reutilizável `InternalDemo` que renderiza demos completas e independentes para os slugs de Restaurante, Imobiliária, Design, Cabeleireiro, Pizzaria, Hamburgueria, Academia, E-commerce de bebidas, Portfólio e Fotografia.
-- Manter os projetos existentes na mesma seção e transformar os novos links `liveUrl` em rotas internas relativas `/demo/<slug>`.
+- Criar `PromptDemo` com sete experiências 3D/motion internas: Maison Horlogerie, Basilico, Zedian, Northline Commercial, Luxonn, Oynta e Wanderly, respectivamente nas categorias Designers, Restaurante, Portfólio, Imobiliária, Imobiliária, Designers e Turismo.
+- Manter as interações principais dos prompts: cards arrastáveis/empilhados, carrossel de coleções, modal de menu/destino, cards de propriedades, elementos orbitais e fundos com vídeo quando disponíveis.
+- Manter os projetos existentes na mesma seção e transformar os novos links `liveUrl` em rotas internas relativas `/demo/<slug>` ou `/demo/prompt/<slug>`.
 - Demos terão navegação própria, hero, conteúdo de negócio, chamadas para ação e responsividade; os CTAs de orçamento apontam para o WhatsApp da Agência Criare.
-- Atualizar `manus-routes.json` com a rota dinâmica `/demo/:slug`.
+- Atualizar `manus-routes.json` com as rotas dinâmicas `/demo/prompt/:slug` e `/demo/:slug`.
 
 ## Design
 
@@ -23,4 +25,4 @@ Posicionamento: a Criare transforma uma ideia ou referência em um site publicá
 
 ## Estrutura
 
-`client/src/data/site.ts` concentra os projetos e categorias; `client/src/components/Portfolio.tsx` concentra os filtros e cards; `client/src/pages/InternalDemo.tsx` renderiza as demos internas; `client/src/App.tsx` registra a rota; `client/public/manus-routes.json` declara as rotas navegáveis.
+`client/src/data/site.ts` concentra os projetos e categorias; `client/src/data/promptDemos.ts` concentra as configurações dos sete prompts; `client/src/components/Portfolio.tsx` concentra os filtros e cards; `client/src/pages/InternalDemo.tsx` e `client/src/pages/PromptDemo.tsx` renderizam as demos internas; `client/src/App.tsx` registra as rotas; `client/public/manus-routes.json` declara as rotas navegáveis.
