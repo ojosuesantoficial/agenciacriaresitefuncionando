@@ -60,7 +60,19 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
 
       {/* Background layers */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,#0b2a6b_0%,#071021_45%,#050505_100%)]" />
+        <video
+          className="absolute inset-0 h-full w-full object-cover opacity-70"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+        >
+          <source src="/media/usman-hero-original.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-neutral-950/35" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,rgba(11,42,107,0.55)_0%,rgba(7,16,33,0.7)_45%,rgba(5,5,5,0.82)_100%)]" />
         <div className="absolute inset-0 grid-lines opacity-70" />
         <div className="animate-float-slow absolute -right-40 top-[-10%] h-[620px] w-[620px] rounded-full bg-[#0075f7]/25 blur-[130px]" />
         <div className="animate-float-slow absolute -left-32 top-1/3 h-[520px] w-[520px] rounded-full bg-[#1430d8]/30 blur-[140px] [animation-delay:-3s]" />

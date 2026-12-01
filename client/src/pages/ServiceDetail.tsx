@@ -63,19 +63,21 @@ export default function ServiceDetail({
   const is3D = service.id === "srv-2";
   const buildCards = is3D
     ? THREE_D_TYPES.map((type) => ({
-        id: type.id,
-        title: type.name,
-        text: type.tagline,
-        badge: type.estimatedDelivery,
+      id: type.id,
+      title: type.name,
+      text: type.tagline,
+      badge: type.estimatedDelivery,
+      image: type.image,
       }))
     : service.subcategories.map((sub, subIndex) => ({
         id: `${service.id}-${subIndex}`,
         title: sub,
-        text:
+      text:
           subIndex % 2 === 0
             ? `Solução completa de ${sub.toLowerCase()} com design exclusivo, performance e SEO.`
             : `Projeto de ${sub.toLowerCase()} entregue com código-fonte, painel e suporte pós-lançamento.`,
-        badge: "Sob medida",
+      badge: "Sob medida",
+      image: service.image,
       }));
 
   const openCard = (id: string) => {
@@ -224,6 +226,10 @@ export default function ServiceDetail({
                 onClick={() => openCard(card.id)}
                 className="group flex flex-col justify-between rounded-xl border border-neutral-200/90 bg-white p-3 text-left transition-all hover:-translate-y-0.5 hover:border-[#1430d8]/50 hover:shadow-sm sm:rounded-2xl sm:p-3.5"
               >
+                <div className="relative mb-3 aspect-[16/7] overflow-hidden rounded-lg bg-neutral-100 sm:rounded-xl">
+                  <img src={card.image} alt={`Prévia de ${card.title}`} className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/45 to-transparent" />
+                </div>
                 <div>
                   <div className="mb-2 flex items-center justify-between">
                     <span className="flex h-5 w-5 items-center justify-center rounded-md border border-blue-100 bg-blue-50 text-[10px] font-bold text-[#1430d8] sm:h-5.5 sm:w-5.5 sm:rounded-lg sm:text-[11px]">

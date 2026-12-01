@@ -445,6 +445,142 @@ export const PORTFOLIO_CATEGORIES: (ServiceCategory | "Todos")[] = [
   "Animação 3D em Vídeo",
 ];
 
+export interface FreeTemplate {
+  id: string;
+  title: string;
+  category: string;
+  source: string;
+  previewUrl: string;
+  previewImage: string;
+  description: string;
+  badge: string;
+}
+
+// Templates gratuitos identificados nos catálogos públicos. Cada card mantém a
+// prévia navegável do site de origem, sem copiar conteúdo de áreas pagas.
+export const FREE_TEMPLATES: FreeTemplate[] = [
+  {
+    id: "soda",
+    previewImage: "/images/templates/soda.webp",
+    title: "Soda",
+    category: "E-commerce",
+    source: "https://www.getlayers.ai/layer/soda",
+    previewUrl: "https://www.getlayers.ai/layer/soda",
+    description: "Bebida 3D com sabores, frutas flutuantes e interação por cursor.",
+    badge: "GetLayers · Grátis",
+  },
+  {
+    id: "lumora",
+    previewImage: "/images/templates/lumora.webp",
+    title: "Lumora",
+    category: "Design 3D",
+    source: "https://www.getlayers.ai/layer/lumora",
+    previewUrl: "https://www.getlayers.ai/layer/lumora",
+    description: "Estúdio de design e engenharia com atmosfera escura e movimento fluido.",
+    badge: "GetLayers · Grátis",
+  },
+  {
+    id: "laocoon",
+    previewImage: "/images/templates/laocoon.webp",
+    title: "Laocoon",
+    category: "Portfólio",
+    source: "https://www.getlayers.ai/layer/laocoon",
+    previewUrl: "https://www.getlayers.ai/layer/laocoon",
+    description: "Portfólio WebGL cinematográfico com escultura metálica e scroll imersivo.",
+    badge: "GetLayers · Grátis",
+  },
+  {
+    id: "bate-forte",
+    previewImage: "/images/templates/vibran-modelos.webp",
+    title: "Bate Forte",
+    category: "Cafeteria",
+    source: "https://vibran.dev/modelos.html#",
+    previewUrl: "https://vibran.dev/modelos.html#",
+    description: "Carrossel de milkshakes com sabores, parallax e menu que muda de cor.",
+    badge: "Vibran · Grátis",
+  },
+  {
+    id: "rastro-noturno",
+    previewImage: "/images/templates/vibran-modelos.webp",
+    title: "Rastro Noturno",
+    category: "Automotivo",
+    source: "https://vibran.dev/modelos.html#",
+    previewUrl: "https://vibran.dev/modelos.html#",
+    description: "Clube de carros com telemetria, conta-giros e estrada desenhada em SVG.",
+    badge: "Vibran · Grátis",
+  },
+  {
+    id: "brasa-mel",
+    previewImage: "/images/templates/vibran-modelos.webp",
+    title: "Brasa & Mel",
+    category: "Restaurante",
+    source: "https://vibran.dev/modelos.html#",
+    previewUrl: "https://vibran.dev/modelos.html#",
+    description: "Restaurante à luz de vela com cardápio animado e clima editorial.",
+    badge: "Vibran · Grátis",
+  },
+  {
+    id: "cardapio-burger",
+    previewImage: "/images/templates/origem-aplicativos.webp",
+    title: "Cardápio digital",
+    category: "Hamburgueria",
+    source: "https://origemdigital-br.floot.app/aplicativos",
+    previewUrl: "https://origemdigital-br.floot.app/aplicativos",
+    description: "Cardápio mobile com carrinho, pedido e atendimento pelo WhatsApp.",
+    badge: "Origem Digital · Demo",
+  },
+  {
+    id: "vitrine-imoveis",
+    previewImage: "/images/templates/origem-aplicativos.webp",
+    title: "Vitrine de imóveis",
+    category: "Imobiliária",
+    source: "https://origemdigital-br.floot.app/aplicativos",
+    previewUrl: "https://origemdigital-br.floot.app/aplicativos",
+    description: "Busca de imóveis com filtros de venda e locação e ficha detalhada.",
+    badge: "Origem Digital · Demo",
+  },
+  {
+    id: "grade-aulas",
+    previewImage: "/images/templates/origem-aplicativos.webp",
+    title: "Grade de aulas",
+    category: "Academia",
+    source: "https://origemdigital-br.floot.app/aplicativos",
+    previewUrl: "https://origemdigital-br.floot.app/aplicativos",
+    description: "Agenda de modalidades, horários e matrícula pelo WhatsApp.",
+    badge: "Origem Digital · Demo",
+  },
+  {
+    id: "drip",
+    previewImage: "/images/templates/drip.webp",
+    title: "Drip",
+    category: "Esmalteria",
+    source: "https://profitize.com.br/build/landing-pages/drip",
+    previewUrl: "https://profitize.com.br/build/landing-pages/drip",
+    description: "Landing page de esmalteria com cartas de serviços em leque.",
+    badge: "Profitize · Grátis",
+  },
+  {
+    id: "polaroid",
+    previewImage: "/images/templates/polaroid.webp",
+    title: "Polaroid Line Carousel",
+    category: "Fotografia",
+    source: "https://profitize.com.br/build/componentes/polaroid-line-carousel",
+    previewUrl: "https://profitize.com.br/build/componentes/polaroid-line-carousel",
+    description: "Galeria em varal com fotos que deslizam e balançam ao arrastar.",
+    badge: "Profitize · Grátis",
+  },
+  {
+    id: "baseline",
+    previewImage: "/images/templates/baseline.webp",
+    title: "Baseline",
+    category: "Academia / Esportes",
+    source: "https://www.getlayers.ai/layer/baseline",
+    previewUrl: "https://www.getlayers.ai/layer/baseline",
+    description: "Clube e academia de tênis com quadras, coaching e histórico.",
+    badge: "GetLayers · Grátis",
+  },
+];
+
 export const TECH_STACK = [
   { name: "Código Sob Medida & React 19", tag: "Desenvolvimento Web" },
   { name: "Next.js 15 & TypeScript", tag: "Full-Stack" },
