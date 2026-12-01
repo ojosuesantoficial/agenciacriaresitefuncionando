@@ -72,12 +72,12 @@ export default function Header({ isServicePage, onNavigate, onHome }: HeaderProp
     <>
       <header
         id="main-navbar-header"
-        className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-center justify-center px-3 py-2.5 sm:px-6 sm:py-3 lg:px-8"
+        className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-center justify-center px-3 py-3 sm:px-6 sm:py-4 lg:px-8"
       >
         <div className="mx-auto flex w-full max-w-7xl items-center justify-center xl:max-w-[1400px]">
           <nav
             id="floating-glass-navbar"
-            className={`pointer-events-auto flex w-full items-center justify-between gap-4 rounded-full border py-1.5 pl-3 pr-3 transition-colors duration-200 sm:py-2 sm:pl-4 sm:pr-5 lg:pl-5 lg:pr-6 xl:gap-8 ${
+            className={`pointer-events-auto flex w-full items-center justify-between gap-5 rounded-full border py-2 pl-4 pr-4 transition-colors duration-200 sm:py-2.5 sm:pl-5 sm:pr-6 lg:pl-6 lg:pr-7 xl:gap-10 ${
               dark
                 ? "border-white/15 bg-neutral-950/60 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-xl"
                 : "border-neutral-200/80 bg-white/85 shadow-[0_6px_24px_rgba(14,14,14,0.06)] backdrop-blur-xl"
@@ -92,7 +92,7 @@ export default function Header({ isServicePage, onNavigate, onHome }: HeaderProp
               }}
             />
 
-            <div className="hidden items-center gap-0.5 lg:flex xl:gap-1">
+            <div className="hidden items-center gap-1 lg:flex xl:gap-2">
               {NAV_LINKS.map((link) => {
                 const isActive = active === link.id;
                 return (
@@ -104,7 +104,7 @@ export default function Header({ isServicePage, onNavigate, onHome }: HeaderProp
                       event.preventDefault();
                       handleNavigate(link.id);
                     }}
-                    className={`relative shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition-colors duration-150 select-none xl:px-3.5 xl:text-[13px] ${
+                    className={`relative shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold transition-colors duration-150 select-none xl:px-4 xl:text-[14px] ${
                       dark
                         ? isActive
                           ? "text-white"
@@ -134,7 +134,7 @@ export default function Header({ isServicePage, onNavigate, onHome }: HeaderProp
                 href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-[#1430d8] to-[#0075f7] px-3.5 py-2 text-[11px] font-bold text-white shadow-brand transition-transform hover:scale-[1.02] xl:inline-flex"
+                className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-[#1430d8] to-[#0075f7] px-4 py-2.5 text-xs font-bold text-white shadow-brand transition-transform hover:scale-[1.02] xl:inline-flex"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
                 WhatsApp
