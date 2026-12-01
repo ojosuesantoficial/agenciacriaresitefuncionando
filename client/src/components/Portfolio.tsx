@@ -9,22 +9,16 @@ import {
   Search,
   Sparkles,
 } from "lucide-react";
-import { PORTFOLIO_CATEGORIES, PROJECTS, type Project, type ServiceCategory } from "@/data/site";
+import { PORTFOLIO_CATEGORIES, PROJECTS, type BusinessCategory, type Project } from "@/data/site";
 
 interface PortfolioProps {
   onOpenProject: (project: Project) => void;
 }
 
-const FILTER_SHORT: Record<string, string> = {
-  "Desenvolvimento Web": "Web",
-  "Sites 3D Animados": "3D",
-  "Desenvolvimento E-commerce": "E-com",
-  "Design Gráfico": "Design",
-  "Animação 3D em Vídeo": "Vídeo",
-};
+const FALLBACK_BUSINESS_CATEGORY: BusinessCategory = "Designers";
 
 export default function Portfolio({ onOpenProject }: PortfolioProps) {
-  const [category, setCategory] = useState<ServiceCategory | "Todos">("Todos");
+  const [category, setCategory] = useState<BusinessCategory | "Todos">("Todos");
   const [query, setQuery] = useState("");
   const [view, setView] = useState<"grid" | "list">("grid");
   const [showAll, setShowAll] = useState(false);
@@ -32,12 +26,14 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase();
     return PROJECTS.filter((project) => {
-      const matchesCategory = category === "Todos" || project.category === category;
+      const businessCategory = project.businessCategory ?? FALLBACK_BUSINESS_CATEGORY;
+      const matchesCategory = category === "Todos" || businessCategory === category;
       const matchesTerm =
         !term ||
         project.title.toLowerCase().includes(term) ||
         project.subcategory.toLowerCase().includes(term) ||
-        project.category.toLowerCase().includes(term);
+        project.category.toLowerCase().includes(term) ||
+        businessCategory.toLowerCase().includes(term);
       return matchesCategory && matchesTerm;
     });
   }, [category, query]);
@@ -132,7 +128,9 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
             </span>
             {PORTFOLIO_CATEGORIES.map((item) => {
               const count =
-                item === "Todos" ? PROJECTS.length : PROJECTS.filter((project) => project.category === item).length;
+                item === "Todos"
+                  ? PROJECTS.length
+                  : PROJECTS.filter((project) => (project.businessCategory ?? FALLBACK_BUSINESS_CATEGORY) === item).length;
               const isActive = category === item;
               return (
                 <button
@@ -146,7 +144,7 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
                       : "border border-neutral-200/80 bg-neutral-50 text-neutral-700 hover:border-neutral-300 hover:bg-neutral-100 hover:text-neutral-950"
                   }`}
                 >
-                  <span>{item === "Todos" ? "Todos" : FILTER_SHORT[item] ?? item}</span>
+                  <span>{item}</span>
                   <span
                     className={`rounded-full px-1.5 text-[10px] font-bold ${
                       isActive ? "bg-white/20 text-white" : "border border-neutral-200/70 bg-white text-neutral-500"
@@ -205,7 +203,7 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
                   <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/70 via-transparent to-transparent opacity-80" />
                   <div className="absolute left-2.5 top-2.5 flex flex-wrap gap-1">
                     <span className="rounded-full bg-neutral-950/75 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white backdrop-blur-sm">
-                      {project.category}
+                      {project.businessCategory ?? FALLBACK_BUSINESS_CATEGORY}
                     </span>
                   </div>
                   <span className="absolute bottom-2.5 left-2.5 rounded-full border border-white/20 bg-white/10 px-2 py-0.5 text-[9px] font-semibold text-white backdrop-blur-md">

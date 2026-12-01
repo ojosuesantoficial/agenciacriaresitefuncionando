@@ -34,6 +34,20 @@ export type ServiceCategory =
   | "Deploy & Configuração Cloud"
   | "Manutenção de Sites";
 
+export type BusinessCategory =
+  | "Restaurante"
+  | "Imobiliária"
+  | "Designers"
+  | "Cabeleireiros"
+  | "Pizzarias"
+  | "Hamburguerias"
+  | "Academia"
+  | "E-commerce"
+  | "Portfólio"
+  | "Automotivo"
+  | "Fotografia"
+  | "Cafeterias";
+
 export interface Service {
   id: string;
   number: string;
@@ -243,6 +257,8 @@ export interface Project {
   title: string;
   description: string;
   category: ServiceCategory;
+  businessCategory?: BusinessCategory;
+  demoSlug?: string;
   subcategory: string;
   technologies: string[];
   imageUrl: string;
@@ -260,6 +276,7 @@ export const PROJECTS: Project[] = [
     description:
       "Um site elegante de perfumaria de luxo inspirado na alta perfumaria parisiense, com fragrâncias premium, visuais imersivos e uma experiência de compra sofisticada.",
     category: "Sites 3D Animados",
+    businessCategory: "E-commerce",
     subcategory: "Sites 3D Cinematográficos",
     technologies: ["Three.js", "WebGL", "React", "TypeScript", "Tailwind CSS", "Cloudflare Workers", "Visualizador 3D"],
     imageUrl: "/images/showcases/velora.webp",
@@ -275,6 +292,7 @@ export const PROJECTS: Project[] = [
     description:
       "Um site vibrante de bebidas com refrigerantes gelados, vitrines interativas de produto, montagem personalizada de kits de 12 unidades e uma experiência de compra fluida.",
     category: "Sites 3D Animados",
+    businessCategory: "E-commerce",
     subcategory: "Experiências Interativas de Produto 3D",
     technologies: ["Three.js", "WebGL", "React", "TypeScript", "Tailwind CSS", "Cloudflare Workers", "Vitrine 3D Interativa"],
     imageUrl: "/images/showcases/juicydrop.webp",
@@ -290,6 +308,7 @@ export const PROJECTS: Project[] = [
     description:
       "Um site premium de relógios suíços que apresenta alta relojoaria, peças exclusivas, maestria artesanal e serviços de concierge sob medida em uma experiência elegante.",
     category: "Sites 3D Animados",
+    businessCategory: "E-commerce",
     subcategory: "Animação Guiada por Scroll",
     technologies: ["Three.js", "WebGL", "GSAP", "React", "TypeScript", "Tailwind CSS", "Animação por Scroll", "Cloudflare Workers"],
     imageUrl: "/images/showcases/vauban-geneve.webp",
@@ -305,6 +324,7 @@ export const PROJECTS: Project[] = [
     description:
       "Um site premium de alta gastronomia italiana com visuais elegantes, menu refinado, experiências gastronômicas imersivas e reservas de mesa integradas.",
     category: "Desenvolvimento Web",
+    businessCategory: "Restaurante",
     subcategory: "Sites Empresariais",
     technologies: ["React", "TypeScript", "Tailwind CSS", "Cloudflare Workers", "Interface Interativa"],
     imageUrl: "/images/showcases/la-veranda.png",
@@ -320,6 +340,7 @@ export const PROJECTS: Project[] = [
     description:
       "Um site sofisticado de estúdio criativo que apresenta identidade de marca, tipografia autoral e design editorial, com estética minimalista e galerias imersivas.",
     category: "Desenvolvimento Web",
+    businessCategory: "Designers",
     subcategory: "Sites de Portfólio",
     technologies: ["React", "TypeScript", "Tailwind CSS", "Cloudflare Workers", "Grid Editorial", "Design Tipográfico"],
     imageUrl: "/images/showcases/marginal.png",
@@ -335,6 +356,7 @@ export const PROJECTS: Project[] = [
     description:
       "Um site automotivo premium que apresenta grand tourers elétricos exclusivos, engenharia de ponta, interiores elegantes e personalização imersiva do veículo.",
     category: "Desenvolvimento Web",
+    businessCategory: "Automotivo",
     subcategory: "Sites Personalizados",
     technologies: ["React", "TypeScript", "Tailwind CSS", "Cloudflare Workers", "Configurador de Veículo", "UI Grand Tourer"],
     imageUrl: "/images/showcases/aurelia.webp",
@@ -350,6 +372,7 @@ export const PROJECTS: Project[] = [
     description:
       "Um site imobiliário premium com residências privadas exclusivas, arquitetura de classe mundial, interiores sob medida e imóveis em Dubai, Marbella, Paris e na Riviera Francesa.",
     category: "Desenvolvimento Web",
+    businessCategory: "Imobiliária",
     subcategory: "Sites Corporativos",
     technologies: ["React", "TypeScript", "Tailwind CSS", "Cloudflare Workers", "Vitrine de Imóveis", "Galeria de Alta Performance"],
     imageUrl: "/images/showcases/luxora.webp",
@@ -365,6 +388,7 @@ export const PROJECTS: Project[] = [
     description:
       "Uma renderização 3D elegante que destaca o design e a mecânica interna da coleira ORSISH, criada para apresentação comercial e narrativa visual.",
     category: "Animação 3D em Vídeo",
+    businessCategory: "Designers",
     subcategory: "Animação de Produto",
     technologies: ["Cinema 4D", "After Effects", "Render 3D de Produto", "Visualização Mecânica", "Motion Comercial", "4K 60fps"],
     imageUrl: "/images/showcases/orsish.webp",
@@ -380,6 +404,7 @@ export const PROJECTS: Project[] = [
     description:
       "Vitrine profissional de logotipos com designs corporativos, criada com detalhes estéticos modernos e pensada para apresentação visual limpa.",
     category: "Design Gráfico",
+    businessCategory: "Designers",
     subcategory: "Design de Logo",
     technologies: ["Adobe Illustrator", "Vetores", "Identidade Corporativa", "Manual de Marca", "Tipografia de Precisão", "Apresentação Full HD"],
     imageUrl: "/images/showcases/brand-identity.jpg",
@@ -395,6 +420,7 @@ export const PROJECTS: Project[] = [
     description:
       "Sistema de som com qualidade de estúdio, com design acústico de alto nível e construído para performance sonora cristalina.",
     category: "Design Gráfico",
+    businessCategory: "Designers",
     subcategory: "Design de Produto",
     technologies: ["Embalagem de Produto", "Mockup 3D", "Adobe Photoshop", "Adobe Illustrator", "Campanha Comercial", "Visuais em Alta Resolução"],
     imageUrl: "/images/showcases/pro-audio.jpg",
@@ -410,6 +436,7 @@ export const PROJECTS: Project[] = [
     description:
       "Layout de vídeo com alto CTR, desenhado para máxima retenção de audiência e apresentação visual limpa.",
     category: "Design Gráfico",
+    businessCategory: "Designers",
     subcategory: "Design de Thumbnail",
     technologies: ["Thumbnail YouTube", "Adobe Photoshop", "Estratégia de Alto CTR", "Tipografia & Recortes", "1080p Full HD", "Engajamento Visual"],
     imageUrl: "/images/showcases/thumbnail.jpg",
@@ -425,6 +452,7 @@ export const PROJECTS: Project[] = [
     description:
       "Banner promocional para marca de confeitaria artesanal, criado com detalhes estéticos elegantes e apresentação visual limpa.",
     category: "Design Gráfico",
+    businessCategory: "Designers",
     subcategory: "Design para Redes Sociais",
     technologies: ["Banner para Redes", "Adobe Photoshop", "Campanha de Marca", "Publicidade Digital", "Tipografia & Layout", "Visuais em Alta Resolução"],
     imageUrl: "/images/showcases/social-design.jpg",
@@ -434,15 +462,199 @@ export const PROJECTS: Project[] = [
     metrics: "Banner promocional artesanal · Detalhes estéticos elegantes · Campanha em alta resolução",
     type: "artwork",
   },
+
+  {
+    id: "demo-brasa-e-mel",
+    title: "Brasa & Mel — Restaurante Autoral",
+    description: "Uma presença editorial para restaurante autoral, com cardápio por momentos, reservas rápidas e uma atmosfera quente inspirada em Brasa & Mel.",
+    category: "Desenvolvimento Web",
+    businessCategory: "Restaurante",
+    demoSlug: "brasa-e-mel",
+    subcategory: "Sites Empresariais",
+    technologies: ["React", "Direção de Arte", "Cardápio Digital", "Reservas", "Tailwind CSS"],
+    imageUrl: "/images/templates/vibran-modelos.webp",
+    liveUrl: "/demo/brasa-e-mel",
+    client: "Projeto experimental Criare",
+    year: "2026",
+    metrics: "Demo interna · Cardápio por experiência · Reservas com CTA direto",
+    type: "website",
+  },
+  {
+    id: "demo-luxora-residencias",
+    title: "Luxora Residências — Imobiliária",
+    description: "Vitrine imobiliária de alto padrão com busca visual, imóveis selecionados e atendimento concierge para compradores exigentes.",
+    category: "Desenvolvimento Web",
+    businessCategory: "Imobiliária",
+    demoSlug: "luxora-residencias",
+    subcategory: "Sites Corporativos",
+    technologies: ["React", "Busca de Imóveis", "Galeria Editorial", "Filtros", "Tailwind CSS"],
+    imageUrl: "/images/templates/origem-aplicativos.webp",
+    liveUrl: "/demo/luxora-residencias",
+    client: "Projeto experimental Criare",
+    year: "2026",
+    metrics: "Demo interna · Filtros de imóveis · Agendamento de visita",
+    type: "website",
+  },
+  {
+    id: "demo-lumora-studio",
+    title: "Lumora Studio — Designers",
+    description: "Portfólio de design e engenharia com narrativa visual escura, projetos selecionados e contato para novas colaborações.",
+    category: "Desenvolvimento Web",
+    businessCategory: "Designers",
+    demoSlug: "lumora-studio",
+    subcategory: "Sites de Portfólio",
+    technologies: ["React", "Direção de Arte", "Motion UI", "Case Studies", "Tailwind CSS"],
+    imageUrl: "/images/templates/lumora.webp",
+    liveUrl: "/demo/lumora-studio",
+    client: "Projeto experimental Criare",
+    year: "2026",
+    metrics: "Demo interna · Portfólio editorial · Apresentação de cases",
+    type: "website",
+  },
+  {
+    id: "demo-studio-fio",
+    title: "Studio Fio — Cabeleireiros",
+    description: "Landing elegante para salão contemporâneo, com serviços, profissionais, agenda e uma experiência de marca pronta para converter.",
+    category: "Desenvolvimento Web",
+    businessCategory: "Cabeleireiros",
+    demoSlug: "studio-fio",
+    subcategory: "Landing Pages",
+    technologies: ["React", "Agenda de Serviços", "Branding", "Mobile First", "Tailwind CSS"],
+    imageUrl: "/images/templates/drip.webp",
+    liveUrl: "/demo/studio-fio",
+    client: "Projeto experimental Criare",
+    year: "2026",
+    metrics: "Demo interna · Menu de serviços · Agendamento via WhatsApp",
+    type: "website",
+  },
+  {
+    id: "demo-forno-dezessete",
+    title: "Forno 17 — Pizzaria",
+    description: "Site de pizzaria artesanal com sabores da casa, massa de longa fermentação, pedido rápido e identidade inspirada em forno aceso.",
+    category: "Desenvolvimento E-commerce",
+    businessCategory: "Pizzarias",
+    demoSlug: "forno-17",
+    subcategory: "Loja para Qualquer Nicho",
+    technologies: ["React", "Menu Digital", "Pedido Rápido", "Microinterações", "Tailwind CSS"],
+    imageUrl: "/images/templates/vibran-modelos.webp",
+    liveUrl: "/demo/forno-17",
+    client: "Projeto experimental Criare",
+    year: "2026",
+    metrics: "Demo interna · Sabores da casa · Pedido pelo WhatsApp",
+    type: "website",
+  },
+  {
+    id: "demo-burguer-club",
+    title: "Burguer Club — Hamburgueria",
+    description: "Cardápio digital com combos, adicionais e destaque para o lanche campeão, pensado para reduzir o caminho entre desejo e pedido.",
+    category: "Desenvolvimento E-commerce",
+    businessCategory: "Hamburguerias",
+    demoSlug: "burguer-club",
+    subcategory: "Loja para Qualquer Nicho",
+    technologies: ["React", "Cardápio Digital", "Combos", "Carrinho", "Tailwind CSS"],
+    imageUrl: "/images/templates/origem-aplicativos.webp",
+    liveUrl: "/demo/burguer-club",
+    client: "Projeto experimental Criare",
+    year: "2026",
+    metrics: "Demo interna · Combos e adicionais · CTA de pedido rápido",
+    type: "website",
+  },
+  {
+    id: "demo-baseline-club",
+    title: "Baseline Club — Academia",
+    description: "Experiência esportiva para academia e clube, com aulas, planos, professores e uma chamada clara para começar a treinar.",
+    category: "Desenvolvimento Web",
+    businessCategory: "Academia",
+    demoSlug: "baseline-club",
+    subcategory: "Sites Empresariais",
+    technologies: ["React", "Grade de Aulas", "Planos", "Performance", "Tailwind CSS"],
+    imageUrl: "/images/templates/baseline.webp",
+    liveUrl: "/demo/baseline-club",
+    client: "Projeto experimental Criare",
+    year: "2026",
+    metrics: "Demo interna · Grade de aulas · Planos e inscrição",
+    type: "website",
+  },
+  {
+    id: "demo-soda-lab",
+    title: "Soda Lab — E-commerce de Bebidas",
+    description: "Vitrine de bebidas com sabores, kits, seleção de produtos e um palco colorido para uma marca DTC com personalidade.",
+    category: "Desenvolvimento E-commerce",
+    businessCategory: "E-commerce",
+    demoSlug: "soda-lab",
+    subcategory: "Loja para Qualquer Nicho",
+    technologies: ["React", "Vitrine de Produto", "Kits", "Carrinho", "Tailwind CSS"],
+    imageUrl: "/images/templates/soda.webp",
+    liveUrl: "/demo/soda-lab",
+    client: "Projeto experimental Criare",
+    year: "2026",
+    metrics: "Demo interna · Vitrine de sabores · Kits de assinatura",
+    type: "website",
+  },
+  {
+    id: "demo-laocoon-atelier",
+    title: "Laocoon Atelier — Portfólio",
+    description: "Portfólio de artista e diretor de arte com ritmo cinematográfico, trabalhos em destaque e contato para projetos especiais.",
+    category: "Sites 3D Animados",
+    businessCategory: "Portfólio",
+    demoSlug: "laocoon-atelier",
+    subcategory: "Sites 3D Cinematográficos",
+    technologies: ["React", "Portfólio Visual", "Motion Design", "Scroll Storytelling", "Tailwind CSS"],
+    imageUrl: "/images/templates/laocoon.webp",
+    liveUrl: "/demo/laocoon-atelier",
+    client: "Projeto experimental Criare",
+    year: "2026",
+    metrics: "Demo interna · Cases em destaque · Narrativa visual",
+    type: "website",
+  },
+  {
+    id: "demo-polaroid-foto",
+    title: "Polaroid — Fotografia",
+    description: "Portfólio fotográfico com galeria em varal, seleção de ensaios e uma apresentação leve para fotógrafos autorais.",
+    category: "Desenvolvimento Web",
+    businessCategory: "Fotografia",
+    demoSlug: "polaroid-foto",
+    subcategory: "Sites de Portfólio",
+    technologies: ["React", "Galeria Interativa", "Editorial", "Contato", "Tailwind CSS"],
+    imageUrl: "/images/templates/polaroid.webp",
+    liveUrl: "/demo/polaroid-foto",
+    client: "Projeto experimental Criare",
+    year: "2026",
+    metrics: "Demo interna · Galeria de ensaios · Orçamento de sessão",
+    type: "website",
+  },
+  {
+    id: "demo-bate-forte",
+    title: "Bate Forte — Cafeteria",
+    description: "Uma cafeteria vibrante com cafés especiais, milkshakes, brunch e uma pausa gostosa para todos os ritmos do dia.",
+    category: "Desenvolvimento Web",
+    businessCategory: "Cafeterias",
+    demoSlug: "bate-forte",
+    subcategory: "Sites Empresariais",
+    technologies: ["React", "Cardápio Digital", "Direção de Arte", "Mobile First", "Tailwind CSS"],
+    imageUrl: "/images/templates/vibran-modelos.webp",
+    liveUrl: "/demo/bate-forte",
+    client: "Projeto experimental Criare",
+    year: "2026",
+    metrics: "Demo interna · Cardápio de bebidas · Experiência de cafeteria",
+    type: "website",
+  },
 ];
 
-export const PORTFOLIO_CATEGORIES: (ServiceCategory | "Todos")[] = [
+export const PORTFOLIO_CATEGORIES: (BusinessCategory | "Todos")[] = [
   "Todos",
-  "Desenvolvimento Web",
-  "Sites 3D Animados",
-  "Desenvolvimento E-commerce",
-  "Design Gráfico",
-  "Animação 3D em Vídeo",
+  "Restaurante",
+  "Imobiliária",
+  "Designers",
+  "Cabeleireiros",
+  "Pizzarias",
+  "Hamburguerias",
+  "Academia",
+  "E-commerce",
+  "Portfólio",
+  "Automotivo",
+  "Fotografia",
+  "Cafeterias",
 ];
 
 export interface FreeTemplate {

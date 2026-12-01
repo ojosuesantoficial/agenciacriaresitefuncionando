@@ -55,7 +55,7 @@ export default function ProjectModal({ project, onClose, onRequest }: ProjectMod
           <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
             <div className="mb-2 flex flex-wrap items-center gap-1.5">
               <span className="rounded-full bg-[#1430d8] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
-                {project.category}
+                {project.businessCategory ?? project.category}
               </span>
               <span className="rounded-full border border-white/25 bg-black/40 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-sm">
                 {project.subcategory}

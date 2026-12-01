@@ -1,6 +1,7 @@
 {
   "routes": [
     { "path": "/", "title": "Início" },
+    { "path": "/demo/:slug", "title": "Demos ao Vivo" },
     { "path": "/servico/srv-1", "title": "Desenvolvimento Web" },
     { "path": "/servico/srv-2", "title": "Sites 3D Animados" },
     { "path": "/servico/srv-3", "title": "Desenvolvimento E-commerce" },
