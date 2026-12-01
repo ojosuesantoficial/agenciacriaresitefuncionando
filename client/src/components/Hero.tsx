@@ -111,14 +111,14 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
 
           <h1
             id="hero-main-heading"
-            className="max-w-xl text-center font-display text-2xl font-extrabold leading-[1.22] tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] xs:text-3xl xs:leading-[1.2] sm:text-4xl sm:leading-[1.16] lg:max-w-4xl lg:text-left lg:text-[44px] xl:max-w-5xl xl:text-[56px] 2xl:text-[60px]"
+            className="max-w-xl text-center font-display text-2xl font-extrabold leading-[1.22] tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] xs:text-3xl xs:leading-[1.2] sm:text-4xl sm:leading-[1.16] lg:max-w-4xl lg:text-left lg:text-[40px] xl:max-w-5xl xl:text-[50px] 2xl:text-[54px]"
           >
             Arquitetando Plataformas <span className="text-[#0075f7]">Web</span> de Última Geração &amp; Experiências 3D Imersivas
           </h1>
 
           <p
             id="hero-subheading-text"
-            className="mt-5 max-w-lg px-1 text-center text-xs font-normal leading-relaxed text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] xs:mt-6 xs:px-0 xs:text-sm sm:mt-3.5 sm:max-w-xl sm:text-base md:mt-4.5 lg:mt-5 lg:max-w-4xl lg:text-left lg:text-[18px] xl:max-w-5xl xl:text-[19px]"
+            className="mt-5 max-w-lg px-1 text-center text-xs font-normal leading-relaxed text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] xs:mt-6 xs:px-0 xs:text-sm sm:mt-3.5 sm:max-w-xl sm:text-base md:mt-4.5 lg:mt-5 lg:max-w-4xl lg:text-left lg:text-[16px] xl:max-w-5xl xl:text-[17px]"
           >
             Engenharia de produtos digitais de alta performance, comércio sob medida e experiências de marca modernas para empresas ambiciosas no mundo inteiro.
           </p>
@@ -130,7 +130,7 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
             <button
               id="hero-btn-start-project"
               onClick={onStartProject}
-              className="group relative flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#1430d8] via-[#0065ea] to-[#0075f7] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(0,101,234,0.5)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_12px_32px_rgba(0,117,247,0.7)] active:scale-[0.98] xs:gap-2.5 xs:text-base sm:flex-initial sm:px-7"
+              className="group relative flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#1430d8] via-[#0065ea] to-[#0075f7] px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(0,101,234,0.5)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_12px_32px_rgba(0,117,247,0.7)] active:scale-[0.98] xs:gap-2.5 xs:text-base sm:flex-initial sm:px-6"
             >
               <Sparkles className="h-3.5 w-3.5 shrink-0 text-blue-200 xs:h-4 xs:w-4" />
               <span className="whitespace-nowrap tracking-wide">Começar Projeto</span>
@@ -139,7 +139,7 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
             <button
               id="hero-btn-view-portfolio"
               onClick={onViewPortfolio}
-              className="flex flex-1 items-center justify-center gap-2 rounded-full border border-white/30 bg-black/60 px-6 py-3.5 text-sm font-semibold text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:border-white/60 hover:bg-black/80 active:scale-[0.98] xs:gap-2.5 xs:text-base sm:flex-initial sm:px-7"
+              className="flex flex-1 items-center justify-center gap-2 rounded-full border border-white/30 bg-black/60 px-5 py-3 text-sm font-semibold text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:border-white/60 hover:bg-black/80 active:scale-[0.98] xs:gap-2.5 xs:text-base sm:flex-initial sm:px-6"
             >
               <LayoutGrid className="h-3.5 w-3.5 shrink-0 text-blue-300 xs:h-4 xs:w-4" />
               <span className="whitespace-nowrap">Ver Portfólio</span>
@@ -257,11 +257,11 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
           className="mt-auto hidden w-full grid-cols-12 items-center gap-4 border-t border-white/20 pb-1 pt-5 lg:grid xl:gap-8"
         >
           <div className="col-span-3 flex flex-col items-center">
-            <span className="font-display text-2xl font-extrabold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] sm:text-3xl lg:text-[40px]">75+</span>
+            <span className="font-display text-2xl font-extrabold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] sm:text-3xl lg:text-[36px]">75+</span>
             <span className="mt-1 text-xs font-medium text-neutral-300 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] lg:text-sm">Projetos Entregues</span>
           </div>
           <div className="col-span-3 flex flex-col items-center border-l border-white/20">
-            <span className="font-display text-2xl font-extrabold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] sm:text-3xl lg:text-[40px]">100%</span>
+            <span className="font-display text-2xl font-extrabold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] sm:text-3xl lg:text-[36px]">100%</span>
             <span className="mt-1 text-xs font-medium text-neutral-300 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] lg:text-sm">No Prazo (SLA)</span>
           </div>
           <div className="col-span-3 flex flex-col items-center border-l border-white/20">
